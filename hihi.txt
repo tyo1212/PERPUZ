@@ -1,0 +1,4 @@
+1. nyalakan xampp
+2. ketik command "php artisan migrate" pada terminal
+3. selanjutnya ketik command "php artisan db:seed --class=databaseSeeder" pada terminal
+4. dan terakhir ketik command "php artisan serve".
