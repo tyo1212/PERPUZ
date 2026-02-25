@@ -4,81 +4,83 @@
 
 @section('content')
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-    <div class="container-fluid">
-        <a class="navbar-brand fw-bold" href="#">Perpustakaan Admin</a>
+<div class="d-flex" id="wrapper">
+    <nav id="sidebar" class="bg-primary text-white vh-100 p-3 flex-shrink-0" style="width: 250px; position: sticky; top: 0;">
+        <a class="navbar-brand fw-bold text-white d-block mb-4 fs-4 text-decoration-none" href="#">
+            Perpustakaan Admin
+        </a>
+        
+        <ul class="nav nav-pills flex-column mb-auto">
+            <li class="nav-item mb-2">
+                <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active bg-light text-primary' : 'text-white' }}">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a href="{{ route('admin.buku') }}" class="nav-link {{ request()->routeIs('admin.buku') ? 'active bg-light text-primary' : 'text-white' }}">
+                    Kelola Buku
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a href="{{ route('admin.transaksi') }}" class="nav-link {{ request()->routeIs('admin.transaksi') ? 'active bg-light text-primary' : 'text-white' }}">
+                    Transaksi
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a href="{{ route('admin.anggota') }}" class="nav-link {{ request()->routeIs('admin.anggota') ? 'active bg-light text-primary' : 'text-white' }}">
+                    Kelola Anggota
+                </a>
+            </li>
+        </ul>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+        <hr>
 
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav me-auto">
-                <li class="nav-item">
-                    <a class="nav-link active" href="{{ route('admin.dashboard') }}">Dashboard</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('admin.buku') }}">Kelola Buku</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('admin.transaksi') }}">Transaksi</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('admin.anggota') }}">Kelola Anggota</a>
-                </li>
-            </ul>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="btn btn-light btn-sm w-100">
+                Logout
+            </button>
+        </form>
+    </nav>
 
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" class="btn btn-light btn-sm">
-                    Logout
-                </button>
-            </form>
-        </div>
-    </div>
-</nav>
+    <div id="page-content-wrapper" class="flex-grow-1">
+        <div class="container-fluid mt-5 px-4">
+            
+            <div class="mb-4">
+                <h3 class="fw-bold">Dashboard Admin</h3>
+                <p class="text-muted">Ringkasan sistem perpustakaan</p>
+            </div>
 
-<!-- Content -->
-<div class="container mt-5">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card shadow border-0 text-center">
+                        <div class="card-body">
+                            <h6 class="text-muted">Total Buku</h6>
+                            <h2 class="fw-bold text-primary">{{ $totalBuku }}</h2>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="mb-4">
-        <h3 class="fw-bold">Dashboard Admin</h3>
-        <p class="text-muted">Ringkasan sistem perpustakaan</p>
-    </div>
+                <div class="col-md-4">
+                    <div class="card shadow border-0 text-center">
+                        <div class="card-body">
+                            <h6 class="text-muted">Total Anggota</h6>
+                            <h2 class="fw-bold text-success">{{ $totalAnggota }}</h2>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="row g-4">
-
-        <!-- Total Buku -->
-        <div class="col-md-4">
-            <div class="card shadow border-0 text-center">
-                <div class="card-body">
-                    <h6 class="text-muted">Total Buku</h6>
-                    <h2 class="fw-bold text-primary">{{ $totalBuku }}</h2>
+                <div class="col-md-4">
+                    <div class="card shadow border-0 text-center">
+                        <div class="card-body">
+                            <h6 class="text-muted">Total Transaksi</h6>
+                            <h2 class="fw-bold text-info">{{ $totalTransaksi }}</h2>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-
-        <!-- Total Anggota -->
-        <div class="col-md-4">
-            <div class="card shadow border-0 text-center">
-                <div class="card-body">
-                    <h6 class="text-muted">Total Anggota</h6>
-                    <h2 class="fw-bold text-success">{{ $totalAnggota }}</h2>
-                </div>
+            
             </div>
-        </div>
-
-        <!-- Total Transaksi -->
-        <div class="col-md-4">
-            <div class="card shadow border-0 text-center">
-                <div class="card-body">
-                    <h6 class="text-muted">Total Transaksi</h6>
-                    <h2 class="fw-bold text-info">{{ $totalTransaksi }}</h2>
-                </div>
-            </div>
-        </div>
-
     </div>
 </div>
 
